@@ -292,7 +292,7 @@ const PillNav: React.FC<PillNavProps> = ({
       >
         {isRouterLink(items?.[0]?.href) ? (
           <Link
-            href={""}
+            href={"/"}
             aria-label="Home"
             // onMouseEnter={handleLogoEnter}
             role="menuitem"
@@ -311,7 +311,7 @@ const PillNav: React.FC<PillNavProps> = ({
           </Link>
         ) : (
           <a
-            href={""}
+            href={"/"}
             aria-label="Home"
             // onMouseEnter={handleLogoEnter}
             ref={el => {

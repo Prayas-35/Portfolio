@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { Timeline } from "@/components/ui/timeline";
 
 interface Experience {
@@ -7,6 +9,7 @@ interface Experience {
   position: string;
   location: string;
   startDate: string;
+  endDate?: string;
   responsibilities: string[];
   createdAt: string;
   updatedAt: string;
@@ -35,11 +38,15 @@ const ExperienceSection: React.FC = () => {
 
   // Convert API data into format expected by Timeline
   const timelineData =
-    experiences?.map((exp) => ({
-      title: `${exp.position} (${new Date(exp.startDate).toLocaleString("default", {
-        month: "short",
-        year: "numeric",
-      })} – Present)`,
+    [...(experiences || [])]
+      .sort(
+        (first, second) =>
+          new Date(first.startDate).getTime() - new Date(second.startDate).getTime()
+      )
+      .map((exp) => ({
+      title: `${exp.position} (${formatExperienceDate(exp.startDate)} – ${
+        exp.endDate ? formatExperienceDate(exp.endDate) : "Present"
+      })`,
       content: (
         <div>
           <p className="mb-4 text-xs md:text-sm text-neutral-600 dark:text-neutral-300">
@@ -50,9 +57,18 @@ const ExperienceSection: React.FC = () => {
               <li key={i}>{r}</li>
             ))}
           </ul>
+          {isOpenSourceExperience(exp.company) && (
+            <Link
+              href="/open-source"
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#b19eef]/30 bg-[#b19eef]/10 px-4 py-2 text-xs font-medium text-[#cfc4ff] transition hover:border-[#b19eef]/60 hover:bg-[#b19eef]/15"
+            >
+              View open-source contributions
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          )}
         </div>
       ),
-    })) || [];
+    }));
 
   return (
     <section id="experience" className="w-full py-24" aria-label="Experience">
@@ -71,3 +87,16 @@ const ExperienceSection: React.FC = () => {
 };
 
 export default ExperienceSection;
+
+function formatExperienceDate(date: string) {
+  return new Date(date).toLocaleString("default", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function isOpenSourceExperience(company: string) {
+  const normalizedCompany = company.toLowerCase();
+  return normalizedCompany.includes("layer5") || normalizedCompany.includes("meshery");
+}
