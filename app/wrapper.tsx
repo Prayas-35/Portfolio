@@ -15,20 +15,24 @@ export default function Wrapper({
     const isAdminRoute = pathname?.startsWith("/admin");
     const [active, setActive] = React.useState<string>("#home");
     const activeRef = React.useRef<string>("#home");
-    const items = React.useMemo(
-        () => [
-            { label: 'Home', href: '#home' },
-            { label: 'About', href: '#about' },
-            { label: 'Experience', href: '#experience' },
-            { label: 'Projects', href: '#projects' },
-            { label: 'Achievements', href: '#achievements' },
-            { label: 'Contact', href: '#contact' }
-        ],
-        []
-    );
+    const isHomeRoute = pathname === "/";
+    const items = React.useMemo(() => {
+        const anchor = (id: string) => isHomeRoute ? `#${id}` : `/#${id}`;
+        return [
+            { label: 'Home', href: anchor('home') },
+            { label: 'About', href: anchor('about') },
+            { label: 'Experience', href: anchor('experience') },
+            { label: 'Projects', href: anchor('projects') },
+            { label: 'OSS', href: '/open-source' },
+            { label: 'Contact', href: anchor('contact') }
+        ];
+    }, [isHomeRoute]);
 
     React.useEffect(() => {
-        if (typeof window === "undefined" || isAdminRoute) return;
+        if (typeof window === "undefined" || isAdminRoute || !isHomeRoute) {
+            if (pathname === "/open-source") setActive("/open-source");
+            return;
+        }
         const ids = ["home", "about", "experience", "projects", "achievements", "contact"];
         const getActiveByCenter = () => {
             let bestId = ids[0];
@@ -90,7 +94,7 @@ export default function Wrapper({
             window.removeEventListener('resize', onResize);
             window.removeEventListener("hashchange", onHashChange);
         };
-    }, [isAdminRoute]);
+    }, [isAdminRoute, isHomeRoute, pathname]);
 
     return (
         <>

@@ -162,6 +162,22 @@ export const AdminOtpSchema = new mongoose.Schema(
     { timestamps: true }
 );
 
+export const OpenSourceSettingsSchema = new mongoose.Schema(
+    {
+        key: {
+            type: String,
+            required: true,
+            unique: true,
+            default: "showcase"
+        },
+        selectedOrganizations: {
+            type: [String],
+            default: []
+        }
+    },
+    { timestamps: true }
+);
+
 export async function getSkillModel() {
     await connectToDatabase();
     return mongoose.models.Skill || mongoose.model("Skill", SkillSchema);
@@ -195,4 +211,9 @@ export async function getProjectModel() {
 export async function getAdminOtpModel() {
     await connectToDatabase();
     return mongoose.models.AdminOtp || mongoose.model("AdminOtp", AdminOtpSchema);
+}
+
+export async function getOpenSourceSettingsModel() {
+    await connectToDatabase();
+    return mongoose.models.OpenSourceSettings || mongoose.model("OpenSourceSettings", OpenSourceSettingsSchema);
 }

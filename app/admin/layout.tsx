@@ -69,6 +69,9 @@ export default function AdminLayout({
                 <NavLink href="/admin/findme" active={pathname === "/admin/findme"}>
                   Find Me
                 </NavLink>
+                <NavLink href="/admin/open-source" active={pathname === "/admin/open-source"}>
+                  Open Source
+                </NavLink>
               </div>
             </div>
             <div className="flex items-center space-x-4">

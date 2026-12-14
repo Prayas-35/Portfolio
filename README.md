@@ -16,6 +16,19 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Open-source showcase
+
+The `/open-source` page reads public pull requests for `Prayas-35` from GitHub. Configure these server-side environment variables:
+
+```bash
+GITHUB_USERNAME=Prayas-35
+GITHUB_TOKEN=github_pat_... # optional, but enables GraphQL line/change statistics
+GITHUB_SHOWCASE_ORGS=meshery # comma-separated first-run default
+MONGO_URI=mongodb+srv://...
+```
+
+`GITHUB_TOKEN` never reaches the browser. With a token, the GraphQL API is used and responses are cached for one hour; without one, the integration falls back to the public REST search API. Organization selection is managed at `/admin/open-source` and persisted in MongoDB.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.

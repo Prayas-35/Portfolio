@@ -48,6 +48,13 @@ export default function AdminDashboard() {
       icon: "📍",
       color: "from-pink-500 to-pink-700",
     },
+    {
+      title: "Open Source",
+      description: "Choose organizations for your OSS showcase",
+      href: "/admin/open-source",
+      icon: "⌘",
+      color: "from-violet-400 to-purple-700",
+    },
   ];
 
   return (
