@@ -105,7 +105,15 @@ export default function OpenSourcePage() {
               <Sparkles className="h-4 w-4 text-[#b19eef]" />
             </div>
             <div className="mt-4 flex items-end gap-3">
-              <span className="font-display text-6xl font-semibold tracking-[-0.06em]">{loading ? "—" : `${mergeRate}%`}</span>
+              {loading ? (
+                <span
+                  className="h-[3.75rem] w-32 animate-pulse rounded-xl bg-white/[0.08]"
+                  role="status"
+                  aria-label="Loading merge rate"
+                />
+              ) : (
+                <span className="font-display text-6xl font-semibold tracking-[-0.06em]">{mergeRate}%</span>
+              )}
               <span className="mb-2 text-sm text-neutral-500">of showcased PRs</span>
             </div>
             <div className="mt-6 h-1.5 overflow-hidden rounded-full bg-white/5">
@@ -217,9 +225,15 @@ export default function OpenSourcePage() {
 
 function Stat({ label, value, icon: Icon, loading, accent = false }: { label: string; value: number; icon: typeof GitPullRequest; loading: boolean; accent?: boolean }) {
   return (
-    <div className="group relative border-b border-white/10 p-7 last:border-0 sm:border-r lg:border-b-0 lg:p-8">
+    <div className="group relative min-h-[12.5rem] border-b border-white/10 p-7 last:border-0 sm:border-r lg:border-b-0 lg:p-8" aria-busy={loading}>
       <Icon className={`mb-8 h-5 w-5 ${accent ? "text-[#b19eef]" : "text-neutral-500"}`} />
-      <div className="font-display text-5xl font-semibold tracking-[-0.055em]">{loading ? "—" : value.toLocaleString()}</div>
+      {loading ? (
+        <div className="h-12 w-20 animate-pulse rounded-lg bg-white/[0.08]" role="status">
+          <span className="sr-only">Loading {label}</span>
+        </div>
+      ) : (
+        <div className="font-display text-5xl font-semibold tracking-[-0.055em]">{value.toLocaleString()}</div>
+      )}
       <div className="mt-2 text-sm text-neutral-500">{label}</div>
     </div>
   );
