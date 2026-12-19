@@ -47,19 +47,50 @@ export default function OpenSourcePage() {
   const [visible, setVisible] = useState(9);
 
   useEffect(() => {
-    const load = async () => {
+    let cancelled = false;
+    let hasLoaded = false;
+    let lastRequestStartedAt = 0;
+
+    const load = async (showLoading = false) => {
+      const now = Date.now();
+      if (now - lastRequestStartedAt < 5_000) return;
+      lastRequestStartedAt = now;
+
+      if (showLoading) setLoading(true);
+
       try {
-        const response = await fetch("/api/open-source");
+        const response = await fetch("/api/open-source", { cache: "no-store" });
         const payload = await response.json();
         if (!response.ok || !payload.success) throw new Error(payload.message);
+
+        if (cancelled) return;
         setData(payload.data);
+        setError("");
+        hasLoaded = true;
       } catch (requestError) {
-        setError(requestError instanceof Error ? requestError.message : "Could not load contributions.");
+        if (!cancelled && !hasLoaded) {
+          setError(requestError instanceof Error ? requestError.message : "Could not load contributions.");
+        }
       } finally {
-        setLoading(false);
+        if (!cancelled && showLoading) setLoading(false);
       }
     };
-    load();
+
+    const refreshIfVisible = () => {
+      if (document.visibilityState === "visible") void load();
+    };
+
+    void load(true);
+    window.addEventListener("focus", refreshIfVisible);
+    window.addEventListener("pageshow", refreshIfVisible);
+    document.addEventListener("visibilitychange", refreshIfVisible);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("focus", refreshIfVisible);
+      window.removeEventListener("pageshow", refreshIfVisible);
+      document.removeEventListener("visibilitychange", refreshIfVisible);
+    };
   }, []);
 
   useEffect(() => setVisible(9), [status, search]);
